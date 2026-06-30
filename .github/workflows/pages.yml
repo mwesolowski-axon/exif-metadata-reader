@@ -5,6 +5,7 @@ on:
     branches: ["main"]
   workflow_dispatch:
 
+# Required for peaceiris/actions-gh-pages to push the gh-pages branch.
 permissions:
   contents: write
 
@@ -25,15 +26,19 @@ jobs:
           node-version: 20
           cache: npm
 
-      - name: Install and build site
-        run: |
-          npm ci
-          npm run build:web
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+
+      - name: Build site
+        run: npm run build:web
 
       - name: Deploy to gh-pages branch
         uses: peaceiris/actions-gh-pages@v4
+        if: github.ref == 'refs/heads/main'
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./docs
           publish_branch: gh-pages
           force_orphan: true
+          user_name: github-actions[bot]
+          user_email: 41898282+github-actions[bot]@users.noreply.github.com

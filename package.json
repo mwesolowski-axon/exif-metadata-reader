@@ -16,8 +16,7 @@
     "start": "node dist/index.js",
     "start:ui": "node dist/server.js",
     "package:win": "npm run build && pkg dist/server.js --targets node20-win-x64 --output release/exif-extract-ui.exe",
-    "package:cli:win": "npm run build && pkg dist/index.js --targets node20-win-x64 --output release/exif-extract.exe",
-    "prepare": "npm run build"
+    "package:cli:win": "npm run build && pkg dist/index.js --targets node20-win-x64 --output release/exif-extract.exe"
   },
   "keywords": [
     "exif",
@@ -40,7 +39,6 @@
     "@types/multer": "^2.0.0",
     "@types/node": "^22.13.10",
     "@yao-pkg/pkg": "^6.5.1",
-    "playwright": "^1.61.1",
     "tsx": "^4.19.3",
     "typescript": "^5.8.2",
     "vite": "^8.1.2"

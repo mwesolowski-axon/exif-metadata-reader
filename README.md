@@ -91,6 +91,8 @@ This writes a static site to `docs/`. Publishing:
 
 If you see the README instead of the upload UI, Pages is pointed at the wrong branch. It must be **`gh-pages`**, not `main`. The `main` branch only holds source code; the built app is on `gh-pages`.
 
+If the **Deploy GitHub Pages** workflow fails with a permissions error, open **Settings → Actions → General → Workflow permissions** and set **Read and write permissions**, then re-run the workflow.
+
 The first extraction downloads the ExifTool runtime (about 15 MB). Later runs use the browser cache.
 
 ### Legacy local server UI
