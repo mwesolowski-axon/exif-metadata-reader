@@ -1,0 +1,58 @@
+{
+  "name": "exif-extract",
+  "version": "1.0.0",
+  "description": "CLI tool to extract all metadata from files using ExifTool",
+  "type": "module",
+  "bin": {
+    "exif-extract": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc && node scripts/copy-public-assets.mjs",
+    "build:web": "node scripts/download-zeroperl-wasm.mjs && vite build",
+    "dev": "tsx src/index.ts",
+    "dev:web": "node scripts/download-zeroperl-wasm.mjs && vite",
+    "ui": "tsx src/server.ts",
+    "preview:web": "vite preview",
+    "start": "node dist/index.js",
+    "start:ui": "node dist/server.js",
+    "package:win": "npm run build && pkg dist/server.js --targets node20-win-x64 --output release/exif-extract-ui.exe",
+    "package:cli:win": "npm run build && pkg dist/index.js --targets node20-win-x64 --output release/exif-extract.exe",
+    "prepare": "npm run build"
+  },
+  "keywords": [
+    "exif",
+    "metadata",
+    "exiftool",
+    "cli"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@uswriting/exiftool": "^1.0.9",
+    "chalk": "^5.4.1",
+    "cli-table3": "^0.6.5",
+    "commander": "^13.1.0",
+    "exiftool-vendored": "^28.7.0",
+    "express": "^5.1.0",
+    "multer": "^2.0.2"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.3",
+    "@types/multer": "^2.0.0",
+    "@types/node": "^22.13.10",
+    "@yao-pkg/pkg": "^6.5.1",
+    "playwright": "^1.61.1",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "vite": "^8.1.2"
+  },
+  "pkg": {
+    "assets": [
+      "public/**/*",
+      "node_modules/exiftool-vendored.exe/**/*"
+    ],
+    "outputPath": "release"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

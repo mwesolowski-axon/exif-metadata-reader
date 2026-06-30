@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EXIF Extractor</title>
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="stylesheet" href="/styles.css?v=__ASSET_VERSION__" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header-inner">
+        <img class="site-header-icon" src="/icon.png" alt="" width="168" height="168" />
+        <div class="site-header-text">
+          <p class="site-header-eyebrow">Metadata Inspector</p>
+          <h1 class="site-header-title">EXIF Extractor</h1>
+          <p class="site-header-lede">
+            Choose files or a folder, set your options, and click Extract metadata.
+            View results in the table, download JSON, or download CSV.
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <div class="page">
+      <main class="layout">
+        <section class="panel upload-panel">
+          <h2>Upload</h2>
+
+          <div id="dropzone" class="dropzone" tabindex="0">
+            <p class="dropzone-title">Drop files or a folder here</p>
+            <p class="dropzone-hint">or choose what to upload below</p>
+            <div class="upload-actions">
+              <label class="button secondary">
+                Choose files
+                <input id="fileInput" type="file" multiple hidden />
+              </label>
+              <label class="button secondary">
+                Choose folder
+                <input id="folderInput" type="file" webkitdirectory multiple hidden />
+              </label>
+            </div>
+          </div>
+
+          <ul id="fileList" class="file-list" hidden></ul>
+
+          <form id="optionsForm" class="options">
+            <h3>Options</h3>
+
+            <label class="field">
+              <span>Output format</span>
+              <select id="format" name="format">
+                <option value="both" selected>Table + JSON</option>
+                <option value="table">Table only</option>
+                <option value="json">JSON only</option>
+                <option value="csv">CSV only</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Tag groups</span>
+              <input
+                id="groups"
+                name="groups"
+                type="text"
+                placeholder="GPS, EXIF, QuickTime"
+              />
+              <small>Comma-separated. Leave blank for all groups.</small>
+            </label>
+
+            <label class="checkbox">
+              <input id="recursive" name="recursive" type="checkbox" checked />
+              <span>Include all nested files when uploading a folder</span>
+            </label>
+
+            <label class="checkbox">
+              <input id="allTags" name="allTags" type="checkbox" />
+              <span>Include empty/null tags</span>
+            </label>
+
+            <label class="checkbox">
+              <input id="extractBinary" name="extractBinary" type="checkbox" />
+              <span>Extract binary metadata</span>
+            </label>
+
+            <label class="checkbox">
+              <input id="fullValues" name="fullValues" type="checkbox" />
+              <span>Show full values</span>
+            </label>
+
+            <div class="actions">
+              <button id="extractBtn" class="button primary" type="submit">
+                Extract metadata
+              </button>
+              <button id="clearBtn" class="button ghost" type="button">
+                Clear
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel results-panel">
+          <div class="results-header">
+            <h2>Results</h2>
+            <div id="downloadActions" class="download-actions" hidden>
+              <button id="downloadJsonBtn" class="button secondary" type="button">
+                Download JSON
+              </button>
+              <button id="downloadCsvBtn" class="button secondary" type="button">
+                Download CSV
+              </button>
+            </div>
+          </div>
+
+          <div id="status" class="status">Upload a file to get started.</div>
+          <div id="jsonView" class="json-view" hidden></div>
+          <div id="tableView" class="table-view" hidden></div>
+        </section>
+      </main>
+      <footer class="page-footer">
+        <span id="buildVersion">Build __BUILD_VERSION__</span>
+      </footer>
+    </div>
+
+    <script type="module" src="/app.js?v=__ASSET_VERSION__"></script>
+  </body>
+</html>
