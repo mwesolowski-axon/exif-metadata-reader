@@ -83,12 +83,13 @@ npm run build:web
 
 This writes a static site to `docs/`. Publishing:
 
-1. Push to `main` (includes the `docs/` build and `.github/workflows/pages.yml`).
-2. Go to [Settings → Pages](https://github.com/mwesolowski-axon/exif-metadata-reader/settings/pages).
-3. Under **Build and deployment**, set **Source** to **GitHub Actions** (not "Deploy from branch").
-4. Open `https://mwesolowski-axon.github.io/exif-metadata-reader/`.
+1. Push to `main`. The **Deploy GitHub Pages** workflow builds the site and pushes it to the `gh-pages` branch.
+2. Open [Settings → Pages](https://github.com/mwesolowski-axon/exif-metadata-reader/settings/pages).
+3. Under **Build and deployment**, set **Source** to **Deploy from a branch**.
+4. Set **Branch** to **`gh-pages`** and folder **`/ (root)`**.
+5. Open `https://mwesolowski-axon.github.io/exif-metadata-reader/`.
 
-If you see the README instead of the upload UI, Pages is serving the repo root. Switch the source to **GitHub Actions**, or use branch `main` with the **`/docs`** folder (not `/` root).
+If you see the README instead of the upload UI, Pages is pointed at the wrong branch. It must be **`gh-pages`**, not `main`. The `main` branch only holds source code; the built app is on `gh-pages`.
 
 The first extraction downloads the ExifTool runtime (about 15 MB). Later runs use the browser cache.
 
