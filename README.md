@@ -81,12 +81,14 @@ On first run, `dev:web` downloads the ExifTool Perl runtime (`zeroperl.wasm`, ab
 npm run build:web
 ```
 
-This writes a static site to `docs/`. To publish on GitHub Pages:
+This writes a static site to `docs/`. Publishing:
 
-1. Push the repo to GitHub.
-2. Go to **Settings → Pages**.
-3. Set **Source** to deploy from the `main` branch, folder **`/docs`**.
-4. Your site will be available at `https://mwesolowski-axon.github.io/exif-metadata-reader/`.
+1. Push to `main` (includes the `docs/` build and `.github/workflows/pages.yml`).
+2. Go to [Settings → Pages](https://github.com/mwesolowski-axon/exif-metadata-reader/settings/pages).
+3. Under **Build and deployment**, set **Source** to **GitHub Actions** (not "Deploy from branch").
+4. Open `https://mwesolowski-axon.github.io/exif-metadata-reader/`.
+
+If you see the README instead of the upload UI, Pages is serving the repo root. Switch the source to **GitHub Actions**, or use branch `main` with the **`/docs`** folder (not `/` root).
 
 The first extraction downloads the ExifTool runtime (about 15 MB). Later runs use the browser cache.
 
